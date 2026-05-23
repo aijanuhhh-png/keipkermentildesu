@@ -1,0 +1,2705 @@
+/* 
+   ==========================================================================
+   «Шал мен Теңіз» — Дизайн жүйесі & Премиум стильдері
+   Аудитория: Қазақ тіліндегі интерактивті оқырмандар қауымы
+   ========================================================================== 
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Marck+Script&family=Caveat:wght@400;700&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&display=swap');
+
+:root {
+    /* Түс палитрасы - Premium Abyssal Ocean & Sand Editorial Aesthetic */
+    --bg-dark-deep: #050B14; /* Мүлдем терең, бай мұхит түбі (deep abyssal ocean navy) */
+    --bg-dark-medium: #0A1424; /* Мұхит суының ортаңғы қабаты */
+    --bg-dark-light: #13243B; /* Сәл ашық теңіз толқыны */
+    --accent-cyan: #38BDF8; /* Неон емес, биязы да әсем ашық теңіз көгілдір түсі (elegant sky-ocean blue) */
+    --accent-blue: #5C7F9E; /* Тұнық теңіз көгілдір-сұр түсі */
+    --accent-gold: #E5BA73; /* Құм мен күн сәулесін бейнелейтін талғампаз алтын түс (sophisticated vintage sand gold) */
+    --accent-coral: #E07A5F; /* Неон қызғылт орнына табиғи жылы күн бату маржан түсі (organic warm terracotta-coral) */
+    --text-light: #F4F4F0; /* Клиникалық ақ емес, жылы кітап қағазы/піл сүйегі түсі (literary warm paper ivory) */
+    --text-muted: #8E9CA6; /* Теңіз тұманындай жұмсақ сұр түс */
+    --glass-bg: rgba(10, 20, 36, 0.65);
+    --glass-border: rgba(56, 189, 248, 0.15);
+    --glass-highlight: rgba(56, 189, 248, 0.25);
+    
+    /* Шрифтер */
+    --font-sans: 'Outfit', sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-unusual: 'Cinzel Decorative', serif;
+    --font-literary: 'Cormorant Garamond', Georgia, serif;
+    
+    /* Өлшемдер мен өтпелі эффектілер */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-fast: all 0.25s ease;
+}
+
+/* 1. Базалық стильдер */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+/* Кастомды Премиум Скроллбар (Webkit Browsers) */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark-deep);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(56, 189, 248, 0.25);
+    border-radius: 20px;
+    border: 2px solid var(--bg-dark-deep);
+    transition: var(--transition-fast);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-cyan);
+}
+
+body {
+    background-color: var(--bg-dark-deep);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(11, 25, 44, 0.8) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(0, 242, 254, 0.08) 0%, transparent 60%),
+        radial-gradient(circle at 50% 50%, rgba(255, 46, 147, 0.03) 0%, transparent 50%);
+    color: var(--text-light);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Арнайы теңіз толқыны фондық анимациясы */
+.ocean-bg-fx {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.12;
+    overflow: hidden;
+}
+
+.ocean-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 300px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%2300F2FE' fill-opacity='1' d='M0,224L48,208C96,192,192,160,288,144C384,128,480,128,576,149.3C672,171,768,213,864,224C960,235,1056,213,1152,186.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") repeat-x;
+    animation: waveFlow 30s linear infinite;
+    transform: translate3d(0, 0, 0);
+}
+
+.ocean-wave:nth-child(2) {
+    bottom: 15px;
+    opacity: 0.4;
+    animation: waveFlow 20s linear infinite reverse;
+}
+
+/* Биолюминесцентті ұшқындар (Sea Snow particles container) */
+.biolum-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.biolum-particle {
+    position: absolute;
+    background: radial-gradient(circle, rgba(0, 242, 254, 0.9) 0%, rgba(0, 242, 254, 0) 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: driftUp 15s linear infinite;
+    opacity: 0;
+}
+
+@keyframes driftUp {
+    0% {
+        transform: translateY(100vh) translateX(0) scale(0.5);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.75;
+    }
+    85% {
+        opacity: 0.75;
+    }
+    100% {
+        transform: translateY(-10vh) translateX(80px) scale(1.3);
+        opacity: 0;
+    }
+}
+
+@keyframes waveFlow {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Жалпы тегтер */
+h1, h2, h3, h4, h5 {
+    font-family: var(--font-literary);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+p {
+    font-weight: 300;
+}
+
+a {
+    color: var(--accent-cyan);
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+a:hover {
+    color: var(--text-light);
+}
+
+/* Керемет Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark-deep);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--bg-dark-light);
+    border-radius: 5px;
+    border: 2px solid var(--bg-dark-deep);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-cyan);
+    box-shadow: 0 0 10px var(--accent-cyan);
+}
+
+/* 2. Контейнерлер мен торлар */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Шыны Эффектісі (Glassmorphism card) */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 20px 45px 0 rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    padding: 30px;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.45), transparent);
+    opacity: 0;
+    transition: var(--transition-smooth);
+    pointer-events: none;
+}
+
+.glass-card:hover::before {
+    opacity: 1;
+}
+
+.glass-card:hover {
+    border-color: rgba(56, 189, 248, 0.35);
+    box-shadow: 0 25px 60px 0 rgba(56, 189, 248, 0.12);
+}
+
+/* Батырмалар */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 32px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    border: none;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--bg-dark-light) 100%);
+    color: var(--bg-dark-deep);
+    font-weight: 700;
+    box-shadow: 0 5px 20px rgba(56, 189, 248, 0.25);
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: 0.5s ease;
+}
+
+.btn-primary:hover::after {
+    left: 100%;
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.45);
+    background: linear-gradient(135deg, var(--accent-cyan) 30%, var(--accent-blue) 100%);
+}
+
+.btn-secondary {
+    background: rgba(11, 25, 44, 0.5);
+    color: var(--text-light);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(8px);
+}
+
+.btn-secondary:hover {
+    background: rgba(56, 189, 248, 0.08);
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    transform: translateY(-4px);
+    box-shadow: 0 5px 20px rgba(56, 189, 248, 0.12);
+}
+
+/* 3. Хедер (Header / Navigation) */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(3, 0, 28, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(0, 242, 254, 0.15);
+    padding: 18px 0;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-unusual);
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+}
+
+.logo span {
+    color: var(--accent-cyan);
+}
+
+.logo-icon-wrapper {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: rgba(5, 14, 30, 0.6);
+    border: 1.5px solid rgba(0, 242, 254, 0.25);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+}
+
+.logo:hover .logo-icon-wrapper,
+.footer-logo:hover .logo-icon-wrapper {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.35);
+    transform: translateY(-2px);
+}
+
+.logo-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Boat sway/rocking and floating up and down */
+.boat-group {
+    animation: boatRock 4s ease-in-out infinite;
+    transform-origin: 50px 60px; /* Pivots around center of boat hull */
+}
+
+/* Wave animations */
+.wave-back {
+    animation: waveFlowBack 5.5s linear infinite;
+}
+
+.wave-front {
+    animation: waveFlowFront 3.5s linear infinite;
+}
+
+/* Keyframe Animations */
+@keyframes boatRock {
+    0%, 100% {
+        transform: translateY(1.5px) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-2px) rotate(5deg);
+    }
+}
+
+@keyframes waveFlowFront {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-33.3333%);
+    }
+}
+
+@keyframes waveFlowBack {
+    0% {
+        transform: translateX(-33.3333%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul a {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    position: relative;
+    padding: 8px 0;
+}
+
+nav ul a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent-cyan);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+nav ul a:hover::after, nav ul a.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+nav ul a:hover, nav ul a.active {
+    color: var(--accent-cyan);
+}
+
+/* 4. Hero Секция */
+.hero-section {
+    padding: 120px 0 90px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.hero-content h1 {
+    font-family: var(--font-unusual);
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    margin-bottom: 25px;
+    background: linear-gradient(135deg, #ffffff 40%, var(--accent-cyan) 80%, var(--accent-coral) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 20px rgba(0, 242, 254, 0.25));
+}
+
+.hero-subtitle {
+    font-family: var(--font-literary);
+    font-style: italic;
+    color: var(--accent-gold);
+    font-size: 1.45rem;
+    margin-bottom: 20px;
+    letter-spacing: 0.08em;
+    letter-spacing: 0.05em;
+}
+
+.hero-desc {
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    margin-bottom: 40px;
+    max-width: 600px;
+    line-height: 1.7;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 20px;
+}
+
+.hero-visual {
+    position: relative;
+}
+
+.hero-frame {
+    width: 100%;
+    height: 420px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, rgba(30, 62, 98, 0.3) 0%, rgba(11, 25, 44, 0.8) 100%);
+    border: 1px solid rgba(0, 242, 254, 0.25);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 30px rgba(0, 242, 254, 0.15);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: var(--transition-smooth);
+}
+
+.hero-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+    box-shadow: inset 0 0 30px rgba(0, 242, 254, 0.3);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.hero-illustration {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.82;
+    transition: var(--transition-smooth);
+}
+
+.hero-frame:hover .hero-illustration {
+    transform: scale(1.06);
+    opacity: 1;
+}
+
+/* Алтын балық сұлбасы эффектісі */
+.glow-fish {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, var(--accent-gold) 0%, transparent 70%);
+    filter: blur(12px);
+    opacity: 0.65;
+    animation: swimAround 18s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes swimAround {
+    0% { top: 20%; left: -15%; transform: scaleX(1); }
+    45% { top: 75%; left: 115%; transform: scaleX(1); }
+    50% { top: 75%; left: 115%; transform: scaleX(-1); }
+    95% { top: 20%; left: -15%; transform: scaleX(-1); }
+    100% { top: 20%; left: -15%; transform: scaleX(1); }
+}
+
+/* 5. Кейіпкерлер паспорты секциясы */
+.passports-section {
+    padding: 100px 0;
+    position: relative;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 3.2rem;
+    margin-bottom: 15px;
+    position: relative;
+    font-family: var(--font-unusual);
+    letter-spacing: 0.05em;
+    background: linear-gradient(135deg, #ffffff 40%, var(--accent-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 10px rgba(0, 242, 254, 0.15));
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+    margin: 20px auto 0;
+    box-shadow: 0 0 15px var(--accent-cyan);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    margin-bottom: 60px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.passport-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+/* Айналмалы карта әсері (Flip Card + 3D Tilt) */
+.char-card-container {
+    perspective: 1500px;
+    height: 600px;
+}
+
+.char-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease; /* Fast tracking, smoothly reset in JS */
+    cursor: pointer;
+}
+
+/* Page Stack Right Edge (3D Thickness) */
+.char-card::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    right: -8px; /* Thickness displacement */
+    width: 8px;
+    height: calc(100% - 10px);
+    background: repeating-linear-gradient(
+        to bottom,
+        #121d30 0px,
+        #121d30 1px,
+        #2a3e5c 2px,
+        #b5945b 3px,
+        #121d30 4px
+    );
+    border-radius: 0 4px 4px 0;
+    transform: rotateY(90deg);
+    transform-origin: left;
+    opacity: 0.85;
+    z-index: -1;
+    box-shadow: inset -2px 0 5px rgba(0,0,0,0.8);
+}
+
+/* Spine Left Edge (3D Leather Spine Cover) */
+.char-card::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: -8px; /* Spine thickness displacement */
+    width: 8px;
+    height: calc(100% - 10px);
+    background: linear-gradient(to right, #050e1e, #0a192f);
+    border-radius: 4px 0 0 4px;
+    border-right: 1px solid var(--accent-cyan);
+    transform: rotateY(-90deg);
+    transform-origin: right;
+    opacity: 0.9;
+    z-index: -1;
+}
+
+.char-card.resetting {
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.char-card.flipped {
+    transform: rotateY(180deg) !important;
+}
+
+.char-card-front, .char-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    transform-style: preserve-3d;
+}
+
+.char-card-front {
+    background: linear-gradient(145deg, rgba(11, 25, 44, 0.75) 0%, rgba(3, 0, 28, 0.95) 100%);
+    border: 1px solid var(--glass-border);
+}
+
+.char-card-back {
+    background: linear-gradient(145deg, #04091a 0%, #0d1e36 100%);
+    border: 1px solid var(--accent-cyan);
+    transform: rotateY(180deg);
+    padding: 35px;
+    box-shadow: 0 20px 50px rgba(0, 242, 254, 0.15);
+}
+
+/* Decorative vintage border on passport back */
+.char-card-back::after {
+    content: '';
+    position: absolute;
+    inset: 15px;
+    border: 1px double rgba(0, 242, 254, 0.2);
+    border-radius: calc(var(--radius-lg) - 10px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Card Glare effect */
+.card-glare {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 10;
+    mix-blend-mode: overlay;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.char-card-container:hover .card-glare {
+    opacity: 1;
+}
+
+/* Кейіпкер кескіні (3D Parallax) */
+.char-img-box {
+    width: 100%;
+    height: 270px;
+    overflow: hidden;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.char-3d-canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.char-3d-canvas-container.active {
+    opacity: 1;
+}
+
+.char-3d-canvas-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.char-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: grayscale(15%) sepia(8%);
+    transform: translateZ(15px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+}
+
+.char-card-container:hover .char-img {
+    transform: translateZ(30px) scale(1.05);
+    filter: grayscale(0%) sepia(0%);
+}
+
+.char-img-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(to top, rgba(3, 0, 28, 1), transparent);
+    transform: translateZ(10px);
+}
+
+.char-role-badge {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    background: linear-gradient(135deg, var(--accent-cyan) 0%, #1e3e62 100%);
+    color: var(--bg-dark-deep);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 50px;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+    letter-spacing: 0.05em;
+    z-index: 3;
+    transform: translateZ(45px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.char-card-container:hover .char-role-badge {
+    transform: translateZ(60px) scale(1.05);
+}
+
+.char-info-box {
+    padding: 30px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    transform-style: preserve-3d;
+}
+
+.char-name {
+    font-family: var(--font-unusual);
+    font-size: 2.4rem;
+    margin-bottom: 8px;
+    color: var(--text-light);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    transform: translateZ(35px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+}
+
+.char-card-container:hover .char-name {
+    color: var(--accent-gold);
+    transform: translateZ(50px);
+}
+
+.char-book-title {
+    font-family: var(--font-literary);
+    font-style: italic;
+    color: var(--accent-cyan);
+    font-size: 1.05rem;
+    margin-bottom: 18px;
+    transform: translateZ(25px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.char-card-container:hover .char-book-title {
+    transform: translateZ(40px);
+}
+
+.char-brief {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    margin-bottom: 25px;
+    flex-grow: 1;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    line-height: 1.6;
+    transform: translateZ(20px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.char-card-container:hover .char-brief {
+    transform: translateZ(35px);
+}
+
+.char-actions-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(0, 242, 254, 0.15);
+    padding-top: 20px;
+    transform: translateZ(30px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.char-card-container:hover .char-actions-footer {
+    transform: translateZ(45px);
+}
+
+.char-quotes-count {
+    font-size: 0.85rem;
+    color: var(--accent-gold);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.char-details-btn {
+    color: var(--accent-cyan);
+    font-weight: 600;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.char-details-btn i {
+    transition: var(--transition-fast);
+}
+
+.char-card-container:hover .char-details-btn i {
+    transform: translateX(4px);
+}
+
+/* Артқы жағы (Кейіпкер паспорты - толық нұсқасы) */
+.passport-back-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 242, 254, 0.25);
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    z-index: 2;
+    position: relative;
+    transform: translateZ(35px);
+    transform-style: preserve-3d;
+}
+
+.passport-title {
+    font-family: var(--font-unusual);
+    font-size: 1.45rem;
+    color: var(--accent-cyan);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transform: translateZ(10px);
+}
+
+.passport-close-btn {
+    background: rgba(0, 242, 254, 0.1);
+    border: 1px solid rgba(0, 242, 254, 0.25);
+    color: var(--text-muted);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateZ(15px);
+}
+
+.passport-close-btn:hover {
+    color: var(--accent-cyan);
+    background: rgba(0, 242, 254, 0.25);
+    border-color: var(--accent-cyan);
+    transform: rotate(90deg) translateZ(15px);
+}
+
+.passport-details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+    max-height: 400px;
+    padding-right: 12px;
+    z-index: 2;
+    position: relative;
+    transform: translateZ(25px);
+}
+
+/* Custom scrollbar inside passport back list */
+.passport-details-list::-webkit-scrollbar {
+    width: 6px;
+}
+.passport-details-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+.passport-details-list::-webkit-scrollbar-thumb {
+    background: rgba(0, 242, 254, 0.25);
+    border-radius: 3px;
+}
+.passport-details-list::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-cyan);
+}
+
+.passport-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.passport-label {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.passport-val {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.passport-quote-box {
+    border-left: 3px solid var(--accent-cyan);
+    padding-left: 12px;
+    font-family: var(--font-literary);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    background: rgba(0, 242, 254, 0.05);
+    padding: 10px 14px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-top: 5px;
+    border-top: 1px solid rgba(0, 242, 254, 0.05);
+    border-right: 1px solid rgba(0, 242, 254, 0.05);
+    border-bottom: 1px solid rgba(0, 242, 254, 0.05);
+}
+
+/* 6. ИИ Чат Секциясы */
+.chat-section {
+    padding: 80px 0;
+    background: linear-gradient(180deg, var(--bg-dark-deep) 0%, rgba(27, 26, 85, 0.5) 100%);
+    position: relative;
+}
+
+.chat-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 40px;
+    height: 650px;
+}
+
+/* Чат персонажын таңдау панелі */
+.chat-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+}
+
+.chat-char-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex-grow: 1;
+}
+
+.char-select-btn {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border-radius: var(--radius-md);
+    background: rgba(27, 26, 85, 0.3);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    text-align: left;
+}
+
+.char-select-btn:hover {
+    border-color: rgba(0, 242, 254, 0.3);
+    background: rgba(27, 26, 85, 0.6);
+}
+
+.char-select-btn.active {
+    background: linear-gradient(135deg, rgba(83, 92, 145, 0.4) 0%, rgba(0, 242, 254, 0.1) 100%);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.1);
+}
+
+.select-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--glass-border);
+    transition: var(--transition-fast);
+}
+
+.char-select-btn.active .select-avatar {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 10px var(--accent-cyan);
+}
+
+.select-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.select-info {
+    flex-grow: 1;
+}
+
+.select-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 2px;
+}
+
+.select-status {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2ecc71;
+    display: inline-block;
+    box-shadow: 0 0 6px #2ecc71;
+}
+
+/* Чат терезесі (Chat Main Window) */
+.chat-window {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 25px;
+    border-bottom: 1px solid rgba(83, 92, 145, 0.3);
+    background: rgba(7, 15, 43, 0.4);
+}
+
+.chat-active-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--accent-cyan);
+}
+
+.chat-active-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.chat-active-title {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.chat-active-name {
+    font-weight: 700;
+    color: #fff;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+}
+
+.chat-header-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.chat-active-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #2ecc71;
+    background: rgba(46, 204, 113, 0.1);
+    border: 1px solid rgba(46, 204, 113, 0.25);
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: var(--transition-smooth);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.chat-active-status .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    display: inline-block;
+    box-shadow: 0 0 6px currentColor;
+    animation: statusPulse 2s infinite ease-in-out;
+}
+
+@keyframes statusPulse {
+    0%, 100% { opacity: 0.5; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Status variants */
+.chat-active-status.status-calm {
+    color: #2ecc71;
+    background: rgba(46, 204, 113, 0.1);
+    border-color: rgba(46, 204, 113, 0.25);
+}
+.chat-active-status.status-calm .status-dot {
+    background: #2ecc71;
+}
+
+.chat-active-status.status-spirited {
+    color: var(--accent-gold);
+    background: rgba(229, 186, 115, 0.12);
+    border-color: rgba(229, 186, 115, 0.3);
+}
+.chat-active-status.status-spirited .status-dot {
+    background: var(--accent-gold);
+}
+
+.chat-active-status.status-homesick {
+    color: var(--accent-coral);
+    background: rgba(224, 122, 95, 0.14);
+    border-color: rgba(224, 122, 95, 0.3);
+}
+.chat-active-status.status-homesick .status-dot {
+    background: var(--accent-coral);
+}
+
+.chat-active-status.status-caring {
+    color: var(--accent-cyan);
+    background: rgba(56, 189, 248, 0.1);
+    border-color: rgba(56, 189, 248, 0.25);
+}
+.chat-active-status.status-caring .status-dot {
+    background: var(--accent-cyan);
+}
+
+.chat-active-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-family: var(--font-serif);
+    font-style: italic;
+    opacity: 0.95;
+}
+
+/* Чат хабарламалары тақтасы (Message Box) */
+.chat-messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: rgba(7, 15, 43, 0.2);
+}
+
+/* Custom abyssal scrollbar for chat messages */
+.chat-messages::-webkit-scrollbar {
+    width: 5px;
+}
+.chat-messages::-webkit-scrollbar-track {
+    background: rgba(7, 15, 43, 0.1);
+}
+.chat-messages::-webkit-scrollbar-thumb {
+    background: rgba(56, 189, 248, 0.15);
+    border-radius: 10px;
+    transition: var(--transition-fast);
+}
+.chat-messages::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-cyan);
+    box-shadow: 0 0 8px var(--accent-cyan);
+}
+
+.message {
+    display: flex;
+    gap: 15px;
+    max-width: 85%;
+    animation: messageIn 0.3s ease forwards;
+}
+
+@keyframes messageIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message.received {
+    align-self: flex-start;
+}
+
+.message.sent {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.msg-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    flex-shrink: 0;
+}
+
+.msg-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.msg-bubble {
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    position: relative;
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.message.received .msg-bubble {
+    background: linear-gradient(135deg, rgba(19, 36, 59, 0.75) 0%, rgba(10, 20, 36, 0.9) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.15);
+    border-top-left-radius: 4px;
+    color: var(--text-light);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+.message.sent .msg-bubble {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.18) 0%, rgba(30, 62, 98, 0.35) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-top-right-radius: 4px;
+    color: var(--text-light);
+    box-shadow: 0 4px 15px rgba(0, 242, 254, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+.msg-time {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 5px;
+    display: block;
+    text-align: right;
+}
+
+/* Теру индикаторы (Typing Indicator) */
+.typing-bubble {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 15px;
+}
+
+.typing-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--text-muted);
+    border-radius: 50%;
+    animation: typingBounce 1.4s infinite ease-in-out both;
+}
+
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typingBounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+/* Хабарлама жіберу панелі (Input Panel) */
+.chat-input-panel {
+    padding: 20px 25px;
+    border-top: 1px solid rgba(83, 92, 145, 0.3);
+    background: rgba(7, 15, 43, 0.6);
+}
+
+/* Ұсынылатын сұрақтар чиптері (Starter Chips) */
+.starter-chips {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+}
+
+.starter-chips::-webkit-scrollbar {
+    height: 4px;
+}
+
+.chip {
+    white-space: nowrap;
+    padding: 6px 14px;
+    background: rgba(19, 36, 59, 0.5);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    font-size: 0.82rem;
+    color: var(--accent-cyan);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.chip:hover {
+    background: rgba(56, 189, 248, 0.08);
+    border-color: var(--accent-cyan);
+    transform: translateY(-1px);
+}
+
+.chat-form {
+    display: flex;
+    gap: 15px;
+}
+
+.chat-input-container {
+    flex-grow: 1;
+    position: relative;
+}
+
+.chat-input {
+    width: 100%;
+    padding: 14px 48px 14px 20px; /* Space for microphone button */
+    background: rgba(7, 15, 43, 0.8);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition-fast);
+}
+
+.chat-input:focus {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.15);
+}
+
+.chat-mic-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+    z-index: 5;
+}
+
+.chat-mic-btn:hover {
+    color: var(--accent-cyan);
+    background: rgba(56, 189, 248, 0.1);
+}
+
+.chat-mic-btn.listening {
+    color: #050B14;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6), 0 0 15px var(--accent-cyan);
+    animation: micRipple 1.4s infinite cubic-bezier(0.66, 0, 0, 1);
+}
+
+@keyframes micRipple {
+    0% {
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6), 0 0 10px var(--accent-cyan);
+    }
+    70% {
+        box-shadow: 0 0 0 12px rgba(56, 189, 248, 0), 0 0 15px var(--accent-cyan);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0), 0 0 10px var(--accent-cyan);
+    }
+}
+
+/* Glow input when listening */
+.chat-input-container:has(.chat-mic-btn.listening) .chat-input,
+.chat-input.listening-active {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
+    background: rgba(7, 15, 43, 0.95);
+}
+
+.chat-send-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-blue) 100%);
+    border: none;
+    color: var(--bg-dark-deep);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.chat-send-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+}
+
+/* TTS (Text to speech) dynamic button and animation waves */
+.msg-tts-btn {
+    float: right;
+    margin-left: 12px;
+    margin-top: 2px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    color: var(--accent-cyan);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: var(--transition-fast);
+    z-index: 2;
+}
+
+.msg-tts-btn:hover {
+    background: var(--accent-cyan);
+    color: var(--bg-dark-deep);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+    transform: scale(1.08);
+}
+
+.msg-tts-btn.speaking {
+    background: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: var(--bg-dark-deep);
+    box-shadow: 0 0 10px var(--accent-gold);
+    animation: ttsPulse 1.5s infinite ease-in-out;
+}
+
+@keyframes ttsPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+.audio-wave-anim {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    width: 20px;
+    height: 12px;
+    margin-left: 10px;
+    vertical-align: middle;
+    opacity: 0;
+    transform: scale(0.8);
+    animation: fadeInWave 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInWave {
+    to { opacity: 1; transform: scale(1); }
+}
+
+.audio-wave-anim .wave-bar {
+    width: 2.5px;
+    height: 100%;
+    background-color: var(--accent-cyan);
+    border-radius: 2px;
+    transform-origin: bottom;
+    animation: bounceWave 1.2s ease-in-out infinite;
+}
+
+.audio-wave-anim .bar-1 { animation-delay: 0.1s; height: 40%; }
+.audio-wave-anim .bar-2 { animation-delay: 0.3s; height: 80%; }
+.audio-wave-anim .bar-3 { animation-delay: 0.2s; height: 60%; }
+.audio-wave-anim .bar-4 { animation-delay: 0.4s; height: 100%; }
+
+@keyframes bounceWave {
+    0%, 100% { transform: scaleY(0.3); }
+    50% { transform: scaleY(1); }
+}
+
+/* 7. Оқырман Паспортын жасау секциясы (Interactive Form) */
+.builder-section {
+    padding: 80px 0;
+    position: relative;
+}
+
+.builder-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+.builder-form-box {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.form-input, .form-textarea {
+    width: 100%;
+    background: rgba(7, 15, 43, 0.6);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    color: #fff;
+    padding: 12px 16px;
+    font-family: var(--font-sans);
+    outline: none;
+    transition: var(--transition-fast);
+}
+
+.form-input:focus, .form-textarea:focus {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+.rating-selector {
+    display: flex;
+    gap: 15px;
+}
+
+.rating-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: rgba(27, 26, 85, 0.4);
+    border: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.rating-btn:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+}
+
+.rating-btn.active[data-rate="good"] {
+    background: rgba(46, 204, 113, 0.15);
+    border-color: #2ecc71;
+    color: #2ecc71;
+    box-shadow: 0 0 15px rgba(46, 204, 113, 0.2);
+}
+
+.rating-btn.active[data-rate="bad"] {
+    background: rgba(231, 76, 60, 0.15);
+    border-color: #e74c3c;
+    color: #e74c3c;
+    box-shadow: 0 0 15px rgba(231, 76, 60, 0.2);
+}
+
+/* Оқырман паспортының дайын визуалды картасы (Preview Card) */
+.passport-preview-container {
+    position: sticky;
+    top: 100px;
+}
+
+.passport-preview-card {
+    background: linear-gradient(135deg, #111e47 0%, #1B1A55 100%);
+    border: 2px solid var(--accent-cyan);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+    padding: 35px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Құжаттың мөрі мен өрнектері */
+.passport-stamp {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    font-size: 10rem;
+    color: rgba(0, 242, 254, 0.03);
+    pointer-events: none;
+    transform: rotate(-15deg);
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(0, 242, 254, 0.3);
+    padding-bottom: 15px;
+}
+
+.preview-logo-text {
+    font-family: var(--font-unusual);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+}
+
+.preview-badge {
+    background: var(--accent-gold);
+    color: var(--bg-dark-deep);
+    padding: 3px 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 5px;
+}
+
+.preview-body {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.preview-row {
+    display: flex;
+    border-bottom: 1px solid rgba(83, 92, 145, 0.2);
+    padding-bottom: 10px;
+}
+
+.preview-label {
+    width: 140px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    font-weight: 600;
+}
+
+.preview-value {
+    flex-grow: 1;
+    font-size: 0.95rem;
+    color: #fff;
+    font-weight: 350;
+    word-break: break-word;
+}
+
+.preview-value.rating-val {
+    font-weight: 700;
+}
+
+.preview-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+/* 8. Хроника Timeline секциясы */
+.timeline-section {
+    padding: 80px 0;
+    background: rgba(7, 15, 43, 0.3);
+}
+
+.timeline-wrapper {
+    position: relative;
+    max-width: 800px;
+    margin: 40px auto 0;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent-cyan) 0%, var(--bg-dark-medium) 100%);
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+}
+
+.timeline-node {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.timeline-node:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 50%;
+    top: 20px;
+    width: 16px;
+    height: 16px;
+    background: var(--bg-dark-deep);
+    border: 3px solid var(--accent-cyan);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    box-shadow: 0 0 8px var(--accent-cyan);
+    transition: var(--transition-fast);
+}
+
+.timeline-node:hover .timeline-dot {
+    background: var(--accent-cyan);
+    transform: translateX(-50%) scale(1.3);
+}
+
+.timeline-box {
+    width: 45%;
+    padding: 20px 25px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: var(--transition-smooth);
+}
+
+.timeline-node:hover .timeline-box {
+    border-color: rgba(0, 242, 254, 0.4);
+    transform: translateY(-5px);
+}
+
+.timeline-date {
+    font-size: 0.85rem;
+    color: var(--accent-cyan);
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.timeline-box h3 {
+    font-family: var(--font-literary);
+    font-size: 1.25rem;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.timeline-box p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* 9. Футер (Footer) */
+footer {
+    background: #04091A;
+    border-top: 1px solid rgba(83, 92, 145, 0.3);
+    padding: 50px 0 25px;
+    color: var(--text-muted);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(83, 92, 145, 0.1);
+    padding-bottom: 30px;
+    margin-bottom: 25px;
+}
+
+.footer-text {
+    max-width: 450px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-unusual);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.footer-logo span {
+    color: var(--accent-cyan);
+}
+
+.footer-socials {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(27, 26, 85, 0.4);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+    transition: var(--transition-smooth);
+    font-size: 1.1rem;
+}
+
+.social-icon:hover {
+    background: var(--accent-cyan);
+    color: var(--bg-dark-deep);
+    transform: translateY(-3px);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 20px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-authors-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.authors-title {
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+}
+
+.authors-names {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--text-light);
+    flex-wrap: wrap;
+}
+
+.authors-names span {
+    font-weight: 600;
+    transition: var(--transition-fast);
+}
+
+.authors-names span:not(.bullet):hover {
+    color: var(--accent-cyan);
+    transform: translateY(-1px);
+    cursor: default;
+}
+
+.authors-names .bullet {
+    color: var(--accent-cyan);
+    opacity: 0.5;
+    font-weight: bold;
+}
+
+
+/* Avatar Selector & Upload styles */
+.avatar-selector-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+}
+.avatar-presets {
+    display: flex;
+    gap: 8px;
+}
+.avatar-preset {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(7, 15, 43, 0.6);
+    border: 1px solid var(--glass-border);
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+.avatar-preset:hover {
+    border-color: var(--accent-cyan);
+    transform: scale(1.1);
+}
+.avatar-preset.active {
+    background: rgba(0, 242, 254, 0.15);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+    transform: scale(1.1);
+}
+.avatar-upload-divider {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+.avatar-file-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: rgba(27, 26, 85, 0.4);
+    border: 1px dashed var(--glass-border);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+.avatar-file-label:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    background: rgba(0, 242, 254, 0.05);
+}
+
+/* Passport Preview Layout */
+.preview-main-layout {
+    display: flex;
+    gap: 25px;
+}
+.preview-photo-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+}
+.passport-avatar-frame {
+    width: 100px;
+    height: 120px;
+    border: 2px solid var(--accent-cyan);
+    border-radius: 8px;
+    background: rgba(7, 15, 43, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: inset 0 0 15px rgba(0, 242, 254, 0.2);
+    position: relative;
+}
+.passport-avatar-frame::after {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 1px dashed rgba(0, 242, 254, 0.3);
+    border-radius: 4px;
+    pointer-events: none;
+}
+.avatar-preview-box {
+    font-size: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+.avatar-preview-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* TTS & Voice Controls inside Chat */
+.msg-bubble {
+    position: relative;
+    padding-right: 40px !important; /* Space for dynamic speaker button */
+}
+.msg-tts-btn {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: var(--transition-fast);
+    opacity: 0;
+    z-index: 5;
+}
+.msg-bubble:hover .msg-tts-btn {
+    opacity: 1;
+}
+.msg-tts-btn:hover {
+    color: var(--accent-cyan);
+    transform: scale(1.15);
+}
+.msg-tts-btn.speaking {
+    color: var(--accent-coral) !important;
+    animation: pulseRed 1s infinite ease-in-out;
+    opacity: 1 !important;
+}
+@keyframes pulseRed {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.chat-input-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+.chat-mic-btn {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+.chat-mic-btn:hover {
+    color: var(--accent-cyan);
+}
+.chat-mic-btn.listening {
+    color: var(--accent-coral) !important;
+    animation: pulseRed 1s infinite ease-in-out;
+}
+
+.chat-input {
+    padding-right: 45px !important; /* Extra room for the mic button */
+}
+
+/* Active Timeline nodes with glows & lifts */
+.timeline-node.active .timeline-dot {
+    background: var(--accent-cyan) !important;
+    box-shadow: 0 0 15px var(--accent-cyan) !important;
+    transform: translateX(-50%) scale(1.3) !important;
+}
+.timeline-node.active .timeline-box {
+    border-color: rgba(0, 242, 254, 0.5) !important;
+    box-shadow: 0 10px 30px rgba(0, 242, 254, 0.18) !important;
+    transform: translateY(-5px);
+    background: rgba(11, 25, 44, 0.7);
+}
+
+/* 10. Мобильді бейімділік (Responsive Styling) */
+@media (max-width: 992px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .hero-content {
+        text-align: center;
+    }
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+    .hero-btns {
+        justify-content: center;
+    }
+    .passport-cards-grid {
+        grid-template-columns: 1fr;
+    }
+    .char-card-container {
+        height: 520px;
+    }
+    .chat-grid {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+    .chat-sidebar {
+        height: 200px;
+    }
+    .chat-char-selector {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 10px;
+    }
+    .char-select-btn {
+        flex: 0 0 260px;
+    }
+    .chat-window {
+        height: 500px;
+        border-radius: var(--radius-md);
+    }
+    .builder-grid {
+        grid-template-columns: 1fr;
+    }
+    .passport-preview-container {
+        position: static;
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    nav ul {
+        gap: 15px;
+    }
+    .timeline-line {
+        left: 20px;
+    }
+    .timeline-dot {
+        left: 20px;
+    }
+    .timeline-node {
+        flex-direction: row !important;
+        margin-bottom: 30px;
+    }
+    .timeline-box {
+        width: calc(100% - 50px);
+        margin-left: 50px;
+    }
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+    }
+    .footer-authors-col {
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+    }
+    .footer-col-title {
+        justify-content: center;
+    }
+    .authors-list li {
+        justify-content: center;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+    .preview-main-layout {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+}
+/* 12. Тереңдік өлшегіші (Interactive Sea Depth Gauge) */
+.sea-depth-gauge {
+    position: fixed;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 350px;
+    background: rgba(10, 20, 36, 0.6);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    transition: var(--transition-smooth);
+}
+.depth-line-container {
+    position: relative;
+    width: 2px;
+    height: 220px;
+    background: rgba(56, 189, 248, 0.15);
+    border-radius: 2px;
+    margin: 10px 0;
+}
+.depth-progress-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 8px var(--accent-cyan);
+    transition: height 0.1s linear;
+}
+.depth-bubble {
+    position: absolute;
+    top: 0%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    background: var(--bg-dark-deep);
+    border: 2px solid var(--accent-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-cyan);
+    transition: top 0.1s linear;
+    z-index: 2;
+}
+.depth-label-top, .depth-label-bottom {
+    font-size: 0.65rem;
+    font-family: var(--font-sans);
+    color: var(--text-muted);
+    font-weight: 700;
+}
+.depth-value-display {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--accent-cyan);
+    margin-top: 5px;
+    text-align: center;
+}
+.depth-zone-tag {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    background: rgba(10, 20, 36, 0.85);
+    border: 1px solid var(--glass-border);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-light);
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition-fast);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+.sea-depth-gauge:hover .depth-zone-tag {
+    opacity: 1;
+    right: 65px;
+}
+
+/* 13. Қолтаңба және мөр (Signature & Stamp styles) */
+.preview-signature {
+    font-family: 'Marck Script', cursive;
+    font-size: 2rem;
+    color: #38BDF8;
+    transform: rotate(-2deg);
+    display: inline-block;
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+    transition: var(--transition-smooth);
+}
+.passport-stamp {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    width: 95px;
+    height: 95px;
+    border: 3px dashed var(--accent-coral);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--accent-coral);
+    font-family: var(--font-sans);
+    font-weight: 900;
+    font-size: 0.62rem;
+    line-height: 1.1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 8px;
+    opacity: 0;
+    transform: scale(2.5) rotate(-45deg);
+    pointer-events: none;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10;
+    background: rgba(224, 122, 95, 0.03);
+}
+.passport-stamp::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    border: 1px solid var(--accent-coral);
+    border-radius: 50%;
+    opacity: 0.6;
+}
+.passport-stamp.stamped {
+    opacity: 0.82;
+    transform: scale(1) rotate(-12deg);
+    animation: stampEffect 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes stampEffect {
+    0% { transform: scale(3.5) rotate(-60deg); opacity: 0; }
+    70% { transform: scale(0.9) rotate(-15deg); opacity: 0.9; }
+    100% { transform: scale(1) rotate(-12deg); opacity: 0.82; }
+}
+
+/* 14. Даналық сөздер каруселі (Quotes Carousel styles) */
+.quotes-section {
+    padding: 70px 0 60px;
+    background: linear-gradient(180deg, var(--bg-dark-deep) 0%, var(--bg-dark-medium) 100%);
+    position: relative;
+    overflow: hidden;
+}
+.quotes-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.25), transparent);
+}
+.quote-container {
+    max-width: 850px;
+    margin: 0 auto;
+    position: relative;
+}
+.quote-parchment-card {
+    background: rgba(10, 20, 36, 0.45);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 40px 50px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    position: relative;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.quote-icon-bg {
+    font-size: 4rem;
+    color: var(--accent-gold);
+    opacity: 0.08;
+    position: absolute;
+    top: 20px;
+    left: 40px;
+    font-family: var(--font-serif);
+}
+.quote-text {
+    font-family: var(--font-literary);
+    font-size: 1.7rem;
+    line-height: 1.6;
+    color: var(--text-light);
+    font-style: italic;
+    margin-bottom: 20px;
+    transition: opacity 0.4s ease;
+    opacity: 1;
+}
+.quote-author {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.quote-author::before, .quote-author::after {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--accent-gold);
+    opacity: 0.5;
+}
+.quote-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(19, 36, 59, 0.6);
+    border: 1px solid var(--glass-border);
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    z-index: 5;
+}
+.quote-nav-btn:hover {
+    background: var(--accent-cyan);
+    color: var(--bg-dark-deep);
+    border-color: var(--accent-cyan);
+    transform: translateY(-50%) scale(1.08);
+}
+.quote-nav-btn.prev { left: -60px; }
+.quote-nav-btn.next { right: -60px; }
+.quote-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 25px;
+}
+.quote-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+.quote-dot.active {
+    background: var(--accent-cyan);
+    box-shadow: 0 0 8px var(--accent-cyan);
+    width: 20px;
+    border-radius: 10px;
+}
+
+/* 15. «Теңіз сынағы» (Literary Quiz styles) */
+.quiz-wrapper {
+    background: rgba(10, 20, 36, 0.4);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    margin-top: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+.quiz-title {
+    font-family: var(--font-unusual);
+    font-size: 1.25rem;
+    color: var(--accent-gold);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.quiz-progress {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: rgba(56, 189, 248, 0.1);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(56, 189, 248, 0.15);
+}
+.quiz-quest-card {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+.quiz-quest-card.active {
+    display: block;
+}
+.quiz-question {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.quiz-option-btn {
+    background: rgba(19, 36, 59, 0.6);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    padding: 14px 20px;
+    color: var(--text-light);
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    text-align: left;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+.quiz-option-btn:hover {
+    background: rgba(56, 189, 248, 0.08);
+    border-color: var(--accent-cyan);
+    transform: translateX(4px);
+}
+.quiz-option-btn.correct {
+    background: rgba(46, 204, 113, 0.15) !important;
+    border-color: #2ecc71 !important;
+    color: #2ecc71 !important;
+    font-weight: 700;
+}
+.quiz-option-btn.wrong {
+    background: rgba(231, 76, 60, 0.15) !important;
+    border-color: #e74c3c !important;
+    color: #e74c3c !important;
+}
+.quiz-results-card {
+    display: none;
+    text-align: center;
+    padding: 20px 10px;
+    animation: fadeIn 0.5s ease;
+}
+.quiz-results-card.active {
+    display: block;
+}
+.quiz-score-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid var(--accent-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--accent-gold);
+    margin: 0 auto 20px;
+    background: rgba(229, 186, 115, 0.05);
+    box-shadow: 0 0 15px rgba(229, 186, 115, 0.2);
+}
+.quiz-rank-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    margin-bottom: 10px;
+}
+.quiz-rank-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+.quiz-restart-btn {
+    background: linear-gradient(135deg, var(--accent-gold) 0%, #B89053 100%);
+    color: var(--bg-dark-deep);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    border: none;
+    padding: 10px 24px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+.quiz-restart-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(229, 186, 115, 0.3);
+}
+
+/* 11. Басып шығару стильдері (Print Mode for Passport Generator) */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #passportPrintArea, #passportPrintArea * {
+        visibility: visible;
+    }
+    #passportPrintArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: 2px solid #000 !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        color: #000 !important;
+        padding: 30px;
+        border-radius: 0;
+    }
+    .preview-header {
+        border-bottom: 2px solid #000 !important;
+    }
+    .preview-logo-text, .preview-badge, .preview-label {
+        color: #000 !important;
+    }
+    .preview-value {
+        color: #333 !important;
+    }
+    .preview-row {
+        border-bottom: 1px solid #ddd !important;
+    }
+    .preview-actions {
+        display: none !important;
+    }
+    .preview-main-layout {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 25px !important;
+    }
+    .passport-avatar-frame {
+        border: 2px solid #000 !important;
+        background: #fff !important;
+        box-shadow: none !important;
+    }
+    .avatar-preview-box {
+        color: #000 !important;
+    }
+    .preview-signature {
+        font-family: 'Marck Script', cursive !important;
+        color: #1E3E62 !important;
+        font-size: 2rem !important;
+    }
+    .passport-stamp {
+        border-color: #E07A5F !important;
+        color: #E07A5F !important;
+        opacity: 0.85 !important;
+        transform: scale(1) rotate(-12deg) !important;
+        background: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

@@ -1,0 +1,158 @@
+1271:         scene.add(beamGroup);
+1272: 
+1273:         const beamGeo = new THREE.ConeGeometry(0.9, 3.2, 12);
+1274:         const beamMat = new THREE.MeshBasicMaterial({
+1275:             color: 0xffea00,
+1276:             transparent: true,
+1277:             opacity: 0.24,
+1278:             side: THREE.DoubleSide
+1279:         });
+1280:         const beam = new THREE.Mesh(beamGeo, beamMat);
+1281:         beam.position.set(1.6, 0, 0); // Конустың басын маяк ортасына байлау
+1282:         beam.rotation.z = -Math.PI / 2; // Көлденең ету
+1283:         beamGroup.add(beam);
+1284: 
+1285:         // Манолин фигурасы (Жас бала пирс үстінде тұр)
+1286:         const manolinGroup = new THREE.Group();
+1287:         manolinGroup.position.set(-0.22, -0.32, 0.1);
+1288:         scene.add(manolinGroup);
+1289: 
+1290:         // Бала денесі
+1291:         const boyTorsoGeo = new THREE.CylinderGeometry(0.085, 0.085, 0.28, 6);
+1292:         const shirtMat = new THREE.MeshLambertMaterial({ color: 0x89aed7, flatShading: true }); // Көкшіл көйлек (Light blue shirt)
+1293:         const boyTorso = new THREE.Mesh(boyTorsoGeo, shirtMat);
+1294:         manolinGroup.add(boyTorso);
+1295: 
+1296:         // Баланың кеудешесі (Brown vest over blue shirt as in photo)
+1297:         const boyVestGeo = new THREE.CylinderGeometry(0.096, 0.096, 0.22, 6);
+1298:         const boyVestMat = new THREE.MeshLambertMaterial({ color: 0x8a6242, flatShading: true }); // Қоңыр кеудеше
+1299:         const boyVest = new THREE.Mesh(boyVestGeo, boyVestMat);
+1300:         boyVest.position.y = -0.02;
+1301:         manolinGroup.add(boyVest);
+1302: 
+1303:         // Бала басы
+1304:         const boyHeadGeo = new THREE.SphereGeometry(0.08, 6, 6);
+1305:         const skinMat = new THREE.MeshLambertMaterial({ color: 0xe5b08c, flatShading: true }); // Жылы теңіз құмы түсті тері
+1306:         const boyHead = new THREE.Mesh(boyHeadGeo, skinMat);
+1307:         boyHead.position.y = 0.21;
+1308:         manolinGroup.add(boyHead);
+1309: 
+1310:         // Баланың шашы (Messy dark hair - low poly as in photo)
+1311:         const hairMat = new THREE.MeshLambertMaterial({ color: 0x1f1612, flatShading: true }); // Қалың қара-қоңыр шаш
+1312:         
+1313:         const hairTop = new THREE.Mesh(new THREE.SphereGeometry(0.055, 4, 4), hairMat);
+1314:         hairTop.position.set(0, 0.27, -0.01);
+1315:         manolinGroup.add(hairTop);
+1316: 
+1317:         const hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.055, 4, 4), hairMat);
+1318:         hairBack.position.set(0, 0.21, -0.05);
+1319:         manolinGroup.add(hairBack);
+1320: 
+1321:         const hairLeft = new THREE.Mesh(new THREE.SphereGeometry(0.045, 4, 4), hairMat);
+1322:         hairLeft.position.set(-0.055, 0.22, -0.02);
+1323:         manolinGroup.add(hairLeft);
+1324: 
+1325:         const hairRight = new THREE.Mesh(new THREE.SphereGeometry(0.045, 4, 4), hairMat);
+1326:         hairRight.position.set(0.055, 0.22, -0.02);
+1327:         manolinGroup.add(hairRight);
+1328: 
+1329:         const hairFront = new THREE.Mesh(new THREE.SphereGeometry(0.045, 4, 4), hairMat);
+1330:         hairFront.position.set(0, 0.25, 0.04);
+1331:         manolinGroup.add(hairFront);
+1332: 
+1333:         // Баланың қол бұлғауы (Arm geometry)
+1334:         const armGeo = new THREE.CylinderGeometry(0.016, 0.016, 0.2, 4);
+1335:         const arm = new THREE.Mesh(armGeo, skinMat);
+1336:         arm.position.set(0.1, 0.12, 0);
+1337:         arm.rotation.z = -Math.PI / 6;
+1338:         manolinGroup.add(arm);
+1339: 
+1340:         // Қашықтағы шағын желкенді кеме (Sailboat in distance)
+1341:         const shipGroup = new THREE.Group();
+1342:         shipGroup.position.set(1.4, -0.45, -1.0);
+1343:         shipGroup.scale.set(0.55, 0.55, 0.55);
+1344:         scene.add(shipGroup);
+1345: 
+1346:         const shipHull = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.18, 0.35), woodMat);
+1347:         shipGroup.add(shipHull);
+1348: 
+1349:         const shipSail = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.55, 4), whiteMat);
+1350:         shipSail.position.set(0.05, 0.35, 0);
+1351:         shipSail.rotation.y = Math.PI / 4;
+1352:         shipGroup.add(shipSail);
+1353: 
+1354:         // Анимация айнымалылары
+1355:         const clock = new THREE.Clock();
+1356:         let isVisible = false;
+1357: 
+1358:         // Рендер циклі
+1359:         function render() {
+1360:             if (!isVisible) return;
+1361: 
+1362:             requestAnimationFrame(render);
+1363: 
+1364:             const time = clock.getElapsedTime();
+1365: 
+1366:             // 1. Мұхит толқындарының вертикальды анимациясы
+1367:             const posAttr = waterGeo.attributes.position;
+1368:             for (let i = 0; i < posAttr.count; i++) {
+1369:                 const u = posAttr.getX(i);
+1370:                 const v = posAttr.getY(i);
+1371:                 const zVal = Math.sin(u * 1.1 + time * 1.5) * 0.08 + Math.cos(v * 1.1 + time * 1.2) * 0.05;
+1372:                 posAttr.setZ(i, zVal);
+1373:             }
+1374:             waterGeo.computeVertexNormals();
+1375:             posAttr.needsUpdate = true;
+1376: 
+1377:             // 2. Маяктың сәуле конусының тоқтаусыз айналуы (Spotlight sweep)
+1378:             beamGroup.rotation.y = time * 0.95;
+1379: 
+1380:             // 3. Манолин баланың қозғалуы мен қол бұлғауы (Waving arm)
+1381:             arm.rotation.z = -Math.PI / 4 + Math.sin(time * 5.0) * 0.28;
+1382: 
+1383:             // 4. Қашықтағы желкенді кеменің тербелісі
+1384:             shipGroup.position.y = -0.48 + (Math.sin(time * 1.3) * 0.03);
+1385:             shipGroup.rotation.z = Math.sin(time * 1.0) * 0.03;
+1386: 
+1387:             // 5. Тышқан бағытымен камера параллаксы (smooth lerp)
+1388:             const tiltX = parseFloat(cardContainer.dataset.tiltX || 0);
+1389:             const tiltY = parseFloat(cardContainer.dataset.tiltY || 0);
+1390: 
+1391:             const targetCamX = tiltX * 1.4;
+1392:             const targetCamY = 1.5 + (tiltY * 1.0);
+1393: 
+1394:             camera.position.x += (targetCamX - camera.position.x) * 0.06;
+1395:             camera.position.y += (targetCamY - camera.position.y) * 0.06;
+1396:             camera.lookAt(0, 0, 0);
+1397: 
+1398:             renderer.render(scene, camera);
+1399:         }
+1400: 
+1401:         // Экранда көрінуін бақылау
+1402:         const observer = new IntersectionObserver((entries) => {
+1403:             entries.forEach(entry => {
+1404:                 isVisible = entry.isIntersecting;
+1405:                 if (isVisible) {
+1406:                     clock.getDelta();
+1407:                     render();
+1408:                     container.classList.add('active');
+1409:                 }
+1410:             });
+1411:         }, { threshold: 0.1 });
+1412:         observer.observe(cardContainer);
+1413: 
+1414:         // Терезе өлшемі өзгергенде адаптивті ету
+1415:         window.addEventListener('resize', () => {
+1416:             width = container.clientWidth || 300;
+1417:             height = container.clientHeight || 270;
+1418:             camera.aspect = width / height;
+1419:             camera.updateProjectionMatrix();
+1420:             renderer.setSize(width, height);
+1421:         });
+1422:     }
+1423: 
+1424:     // Тікелей бастау
+1425:     init3DCharacterModels();
+1426: 
+1427: 
+1428: });

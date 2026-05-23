@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Оңтайландыру -->
+    <title>Шал мен Теңіз — Интерактивті Кейіпкерлер & ЖИ Сұхбат</title>
+    <meta name="description"
+        content="Эрнест Хемингуэйдің «Шал мен теңіз» повесі бойынша жасалған қазақ тіліндегі интерактивті сайт. ЖИ кейіпкерлер Сантьяго және Манолинмен сұхбаттасыңыз, өз оқырмандық паспортыңызды жасаңыз.">
+    <meta name="keywords"
+        content="Шал мен теңіз, Сантьяго, Манолин, Хемингуэй, ЖИ кейіпкерлер, оқырман паспорты, қазақша әдебиет">
+
+    <!-- Қаріптер мен Иконкалар -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Теңіз Толқындары Анимациясы Фоны -->
+    <div class="ocean-bg-fx">
+        <div class="ocean-wave"></div>
+        <div class="ocean-wave"></div>
+        <div class="biolum-particles" id="biolumParticles"></div>
+    </div>
+
+    <!-- Тұңғиық теңіз тереңдік өлшегіші (Interactive Sea Depth Gauge) -->
+    <div class="sea-depth-gauge" id="depthGauge">
+        <span class="depth-label-top">0м</span>
+        <div class="depth-line-container">
+            <div class="depth-progress-line" id="depthProgress"></div>
+            <div class="depth-bubble" id="depthBubble"></div>
+        </div>
+        <span class="depth-label-bottom">1000м</span>
+        <div class="depth-value-display" id="depthValue">0м</div>
+        <div class="depth-zone-tag" id="depthZone">☀️ Күн сәулелі белдеу</div>
+    </div>
+
+    <!-- 1. Навигация (Header) -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo" id="siteLogo">
+                <div class="logo-icon-wrapper">
+                    <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#050e1e" />
+                                <stop offset="100%" stop-color="#0a192f" />
+                            </linearGradient>
+                            <linearGradient id="waveGradBack" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#0072ff" stop-opacity="0.6" />
+                                <stop offset="100%" stop-color="#00c6ff" stop-opacity="0.6" />
+                            </linearGradient>
+                            <linearGradient id="waveGradFront" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.95" />
+                                <stop offset="100%" stop-color="#4facfe" stop-opacity="0.95" />
+                            </linearGradient>
+                            <clipPath id="circleClip">
+                                <circle cx="50" cy="50" r="46" />
+                            </clipPath>
+                        </defs>
+
+                        <!-- Circular Background Frame -->
+                        <circle cx="50" cy="50" r="46" fill="url(#skyGrad)" stroke="var(--accent-cyan)"
+                            stroke-width="1.5" />
+
+                        <!-- Clipped Content for Floating Wave & Boat -->
+                        <g clip-path="url(#circleClip)">
+                            <!-- Stars/Biolum Glow in Sky -->
+                            <circle cx="30" cy="25" r="1" fill="#00f2fe" opacity="0.8" />
+                            <circle cx="70" cy="30" r="1.2" fill="#fff" opacity="0.6" />
+                            <circle cx="52" cy="18" r="0.8" fill="#fff" opacity="0.9" />
+
+                            <!-- Rocking Boat Group -->
+                            <g class="boat-group">
+                                <!-- Mast -->
+                                <line x1="50" y1="28" x2="50" y2="62" stroke="#d4af37" stroke-width="2"
+                                    stroke-linecap="round" />
+                                <!-- Main Sail -->
+                                <path d="M50,30 L70,54 L52,54 Z" fill="#ffffff" />
+                                <path d="M48,32 L32,54 L46,54 Z" fill="rgba(56, 189, 248, 0.2)"
+                                    stroke="rgba(56, 189, 248, 0.5)" stroke-width="1" />
+                                <!-- Hull -->
+                                <path d="M26,56 L74,56 L67,64 L33,64 Z" fill="#e63946" />
+                                <!-- Little Flag -->
+                                <polygon points="50,28 50,23 56,25.5" fill="#e63946" />
+                            </g>
+
+                            <!-- Wave Layer 2 (Back Wave - moves right to left) -->
+                            <path class="wave-back"
+                                d="M -100,58 C -50,53 0,63 50,58 C 100,53 150,63 200,58 C 250,53 300,63 350,58 L 350,100 L -100,100 Z"
+                                fill="url(#waveGradBack)" />
+
+                            <!-- Wave Layer 1 (Front Wave - moves left to right) -->
+                            <path class="wave-front"
+                                d="M -100,62 C -50,67 0,57 50,62 C 100,67 150,57 200,62 C 250,67 300,57 350,62 L 350,100 L -100,100 Z"
+                                fill="url(#waveGradFront)" />
+                        </g>
+                    </svg>
+                </div>
+                <span>Шал мен Теңіз</span>
+            </a>
+            <nav>
+                <ul id="navLinks">
+                    <li><a href="#hero" class="active"><i class="fa-solid fa-house"></i> Басты бет</a></li>
+                    <li><a href="#passports"><i class="fa-solid fa-id-card"></i> Кейіпкерлер</a></li>
+                    <li><a href="#chat"><i class="fa-solid fa-comments"></i> ЖИ Сұхбат</a></li>
+                    <li><a href="#builder"><i class="fa-solid fa-file-signature"></i> Оқырман Паспорты</a></li>
+                    <li><a href="#timeline"><i class="fa-solid fa-compass"></i> Саяхат хроникасы</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. Hero Секциясы -->
+    <section id="hero" class="hero-section">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-subtitle">Эрнест Хемингуэйдің мәңгілік жауһары</div>
+                <h1>Шал мен Теңіз</h1>
+                <p class="hero-desc">
+                    Қайсарлық пен қайтпас жігердің символына айналған балықшы Сантьяго мен оның адал шәкірті Манолиннің
+                    әлеміне қош келдіңіз!
+                    <br> ЖИ технологиясы арқылы кейіпкерлермен тікелей тілдесіп, олардың ішкі сырларын таныңыз!
+                </p>
+                <div class="hero-btns">
+                    <a href="#chat" class="btn btn-primary" id="startChatBtn">
+                        <i class="fa-solid fa-comment-dots"></i> Кейіпкермен тілдесу
+                    </a>
+                    <a href="#builder" class="btn btn-secondary" id="startPassportBtn">
+                        <i class="fa-solid fa-pen-clip"></i> Паспорт толтыру
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="glow-fish"></div>
+                <div class="hero-frame">
+                    <!-- Бул жерге AI-мен жасалатын иллюстрация қойылады -->
+                    <img src="assets/ocean_hero.png" alt="Шал мен Теңіз иллюстрациясы" class="hero-illustration"
+                        onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Саяхат Хроникасы (Story Timeline) -->
+    <section id="timeline" class="timeline-section">
+        <div class="container">
+            <h2 class="section-title">Теңіз сапарының хроникасы</h2>
+            <p class="section-subtitle">Сантьягоның мұхиттағы 85 күндік сапары мен алып балықпен шайқасының уақыт
+                тізбегі</p>
+
+            <div class="timeline-wrapper">
+                <div class="timeline-line">
+                    <div class="timeline-progress" id="timelineProgress"></div>
+                </div>
+
+                <!-- Кезең 1 -->
+                <div class="timeline-node">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-box">
+                        <div class="timeline-date">1 - 84 КҮНДЕР</div>
+                        <h3>Сәтсіздік кезеңі (Салао)</h3>
+                        <p>Сантьяго қатарынан 84 күн бойы бірде-бір балық ұстай алмайды. Ауыл адамдары оны мүлдем сәтсіз
+                            (salao) деп есептейді. Ата-анасының бұйрығымен Манолин басқа қайыққа ауысады, бірақ шалға
+                            көмектесуін тоқтатпайды.</p>
+                    </div>
+                </div>
+
+                <!-- Кезең 2 -->
+                <div class="timeline-node">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-box">
+                        <div class="timeline-date">85-ші КҮН: ТАҢ АТҚАНДА</div>
+                        <h3>Ұлы сапардың басталуы</h3>
+                        <p>Шал өз сәттілігіне сеніп, желкенін көтеріп, жағалаудан тым ұзаққа, Гольфстрим ағысының терең
+                            тұсына жалғыз аттанады. Түске қарай оның қармағына өте ауыр, алып балық ілінеді.</p>
+                    </div>
+                </div>
+
+                <!-- Кезең 3 -->
+                <div class="timeline-node">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-box">
+                        <div class="timeline-date">86 - 87 КҮНДЕР</div>
+                        <h3>Алып Marlin-мен арпалыс</h3>
+                        <p>Ұзындығы 5.5 метр болатын алып балық қайықты терең теңізге қарай сүйрей жөнеледі. Шал екі күн
+                            бойы қармақ жібін арқасына салып, қолдары тілініп, шаршап-шалдығып, балықпен жанқиярлық
+                            шайқас жүргізеді. Рухани күш жинау үшін тасбақа жұмыртқасын жейді.</p>
+                    </div>
+                </div>
+
+                <!-- Кезең 4 -->
+                <div class="timeline-node">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-box">
+                        <div class="timeline-date">88-ші КҮН</div>
+                        <h3>Акулалардың шабуылы</h3>
+                        <p>Шал алып балықты жеңіп, қайық жиегіне байлайды. Алайда, қан иісін сезген жыртқыш акулалар
+                            үйір-үйірімен шабуылдайды. Сантьяго гарпунмен, пышақпен және ескекпен соңғы демі қалғанша
+                            шайқасады, бірақ акулалар балықтан тек қаңқа қалдырады.</p>
+                    </div>
+                </div>
+
+                <!-- Кезең 5 -->
+                <div class="timeline-node">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-box">
+                        <div class="timeline-date">89-шы КҮН</div>
+                        <h3>Жеңілмес рухтың оралуы</h3>
+                        <p>Шал түнде ауылына тек балықтың алып қаңқасын сүйреп оралады. Ол әбден қажыған, қолдары
+                            жараланған күйде ұйқыға кетеді. Шалдың амандығына жылаған Манолин одан ешқашан айрылмайтынын
+                            және бірге балық аулайтынын айтып уәде береді. Адам жеңілу үшін жаралмаған!</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Даналық сөздер палубасы (Philosophical Quotes Carousel) -->
+    <section class="quotes-section">
+        <div class="container quote-container">
+            <div class="quote-parchment-card">
+                <span class="quote-icon-bg">“</span>
+                <p class="quote-text" id="quoteText">«Адам жеңілу үшін жаратылмаған. Адамды құртуға болады, бірақ оны
+                    жеңу мүмкін емес.»</p>
+                <div class="quote-author" id="quoteAuthor">Сантьяго</div>
+                <button class="quote-nav-btn prev" id="prevQuoteBtn" aria-label="Алдыңғы дәйексөз"><i
+                        class="fa-solid fa-chevron-left"></i></button>
+                <button class="quote-nav-btn next" id="nextQuoteBtn" aria-label="Келесі дәйексөз"><i
+                        class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="quote-dots" id="quoteDots">
+                <span class="quote-dot active" data-index="0"></span>
+                <span class="quote-dot" data-index="1"></span>
+                <span class="quote-dot" data-index="2"></span>
+                <span class="quote-dot" data-index="3"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Кейіпкерлер Паспорты (Character Passports) -->
+    <section id="passports" class="passports-section">
+        <div class="container">
+            <h2 class="section-title">Кейіпкерлер паспорты</h2>
+            <p class="section-subtitle">Кейіпкерлердің ішкі және сыртқы бейнесін тану үшін карточканы басып, аударыңыз
+            </p>
+
+            <div class="passport-cards-grid">
+
+                <!-- КАРТОЧКА 1: САНТЬЯГО -->
+                <div class="char-card-container" id="santiagoCardContainer">
+                    <div class="char-card" id="santiagoCard">
+                        <!-- Алдыңғы беті -->
+                        <div class="char-card-front">
+                            <div class="card-glare"></div>
+                            <div class="char-img-box">
+                                <span class="char-role-badge">Басты кейіпкер</span>
+                                <img src="assets/santiago.png" alt="Сантьяго" class="char-img"
+                                    onerror="this.src='https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=600&q=80'">
+                                <div class="char-img-overlay"></div>
+                            </div>
+                            <div class="char-info-box">
+                                <h3 class="char-name">Сантьяго</h3>
+                                <div class="char-book-title">«Шал мен Теңіз» повесі</div>
+                                <p class="char-brief">
+                                    Қартайған, бірақ жігері мұқалмаған балықшы. Көзі теңіз суындай мөлдір, қайсар адам.
+                                    Ол алып балықпен жалғыз күресіп, адам баласының жеңілмейтінін дәлелдейді.
+                                </p>
+                                <div class="char-actions-footer">
+                                    <span class="char-quotes-count"><i class="fa-solid fa-quote-left"></i> Таңдаулы
+                                        сөздері бар</span>
+                                    <span class="char-details-btn">Толық паспорт <i
+                                            class="fa-solid fa-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Артқы беті (Паспорт) -->
+                        <div class="char-card-back">
+                            <div class="card-glare"></div>
+                            <div class="passport-back-header">
+                                <h3 class="passport-title"><i class="fa-solid fa-address-card"></i> Сантьяго паспорты
+                                </h3>
+                                <button class="passport-close-btn" title="Артқа қайту"><i
+                                        class="fa-solid fa-xmark"></i></button>
+                            </div>
+                            <div class="passport-details-list">
+                                <div class="passport-item">
+                                    <span class="passport-label">1. Кейіпкердің аты:</span>
+                                    <span class="passport-val">Сантьяго (Шал)</span>
+                                </div>
+                                <div class="passport-item">
+                                    <span class="passport-label">2. Шығарма атауы:</span>
+                                    <span class="passport-val">«Шал мен Теңіз» — Эрнест Хемингуэй</span>
+                                </div>
+                                <div class="passport-item">
+                                    <span class="passport-label">3. Сыртқы бейнесі (Портреті):</span>
+                                    <span class="passport-val">Арық, титықтаған. Маңдайы мен мойны арса-арса, бетінде
+                                        күрең-қоңыр таңдақтары бар. Екі қолы қармақ баудың іздерінен тілім-тілім, ескі
+                                        жарықтармен қапталған. Көзі теңіз түстес, қайсар әрі нұрлы. Жауырыны қақпақтай,
+                                        иығы сом. Көйлегі желкендей қырық жамау.</span>
+                                </div>
+                                <div class="passport-item">
+                                    <span class="passport-label">4. Мінезі & Дәлел:</span>
+                                    <span class="passport-val">Шыдамды, өз ісіне адал, дана. Күш-қуатын жоғалтпас үшін
+                                        мамыр айында теңіз тасбақасының жұмыртқаларын жейді, бұл оның өмірлік тәжірибесі
+                                        мен салқынқандылығының дәлелі.</span>
+                                </div>
+                                <div class="passport-item">
+                                    <span class="passport-label">5. Негізгі әрекеттері:</span>
+                                    <span class="passport-val">Балық аулау, алып Marlin балығымен мұхит ортасында үш күн
+                                        бойы арпалысу, акулалардан желкенін қорғау.</span>
+                                </div>
+                                <div class="passport-item">
+                                    <span class="passport-label">6. Кейіпкердің мақсаты / арманы:</span>
+                                    <span class="passport-val">«Жоқтан өзгені ойлаудың керегі не. Адамға бақыт түрліше
+                                        түрде келмек... Бақыттың қандай түрі болса да, таңдамай-ақ, аздап сатып алар
+                                        едім, сұрағанын төлер ем.» Кәсіби шеберлігін дәлелдеу.</span>
+                                </div>
+                                <div class="passport-item">
+                                    <span class="passport-label">7. Цитаталар:</span>
+                                    <p class="passport-quote-box">«Әлде балықшы болмауым керек пе еді, бірақ мен осы
+                                        үшін жаралған адаммын ғой»</p>
+                                    <p class="passport-quote-box">«Қартайған шағында адамның жалғыз қалуына болмайды.
+                                        Бірақ бұдан қашып құтыла алмайсың»</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- КАРТОЧКА 2: МАНОЛИН -->
+                <div class="char-card-container" id="manolinCardContainer">
+                    <div class="char-card" id="manolinCard">
+                        <!-- Алдыңғы беті -->
+                        <div class="char-card-front">
+                            <div class="card-glare"></div>
+                            <div class="char-img-box">
+                                <span class="char-role-badge">Рухани тірек</span>
+                                <img src="assets/manolin.png" alt="Манолин" class="char-img"
+                                    onerror="this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80'">
+                                <div class="char-img-overlay"></div>
+                            </div>
+                            <div class="char-info-box">
+                                <h3 class="char-name">Манолин</h3>
+                                <div class="char-book-title">«Шал мен Теңіз» повесі</div>
+                                <p class="char-brief">
+                                    Сантьягоның кішкентай серігі әрі ең адал досы. Шал ұзақ уақыт балық ұстай алмаса да,
+                                    оны тастамай, тамақ әкеліп, құралдарын тасып, үлкен қамқорлық көрсетеді.
+                                </p>
+                                <div class="char-actions-footer">
+                                    <span class="char-quotes-count"><i class="fa-solid fa-heart"></i> Мейірімділік
+                                        символы</span>
+                                    <span class="char-details-btn">Толық паспорт <i
+                                            class="fa-solid fa-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Артқы беті (Паспорт) -->
+                        <div class="char-card-back">
+                            <div class="card-glare"></div>
+                            <div class="passport-back-header">
+                                <h3 class="passport-title"><i class="fa-solid fa-address-card"></i> Манолин паспорты
+                                </h3>
+                                <button class="passport-close-btn" title="Артқа қайту"><i
+                                        class="fa-solid fa-xmark"></i></button>
+                            </div>
+                            <div class="passport-details-list">
+                                <div class="passport-item">
+                                    <span class="passport-label">1. Кейіпкердің аты:</span>
+                                    <span class="passport-val">Манолин (Бала)</span>
+                                </div>
+                                <div class="passport-item">
+                                    <span class="passport-label">2. Шығарма атауы:</span>
+                                    <span class="passport-val">«Шал мен Теңіз» — Эрнест Хемингуэй</span>
+                                </div>
+                                <div class="passport-item">
+                                    <span class="passport-label">3. Сыртқы бейнесі (Портреті):</span>
+                                    <span class="passport-val">Қарапайым киінген, балықшы ауылында туып-өскен, теңіз
+                                        ауасына шыныққан жасөспірім бала. Қолдары еңбекке бейімделген.</span>
+                                </div>
+                                <div class="passport-item">
+                                    <span class="passport-label">4. Мінезі & Ерекшелігі:</span>
+                                    <span class="passport-val">Мейірімді, адал, қамқор, үлкенді сыйлайтын тәрбиелі бала.
+                                        Ата-анасы шалды сәтсіз деп танып, оны басқа қайыққа жіберсе де, шалдың жанынан
+                                        табылып, оған рухани қолдау береді.</span>
+                                </div>
+                                <div class="passport-item">
+                                    <span class="passport-label">5. Негізгі әрекеттері:</span>
+                                    <span class="passport-val">Шалға балық аулауға көмектеседі, тамақ әкеліп береді,
+                                        құралдарын тасиды, суық кештерінде оны жылытады, әңгімелесіп демейді.</span>
+                                </div>
+                                <div class="passport-item">
+                                    <span class="passport-label">6. Кейіпкердің мақсаты / арманы:</span>
+                                    <span class="passport-val">Сантьяго секілді тәжірибелі, дана балықшы болып өсу,
+                                        шалдан теңіз сырын үйрену және оған өмірінің соңына дейін тірек болу.</span>
+                                </div>
+                                <div class="passport-item">
+                                    <span class="passport-label">7. Таңдаулы цитатасы:</span>
+                                    <p class="passport-quote-box">«Маған әкем не десе де бәрібір, мен сізбен бірге
+                                        балыққа шығамын. Біздің әлі үйренеріміз көп!»</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ИИ Чат Секциясы (AI Dialog Room) -->
+    <section id="chat" class="chat-section">
+        <div class="container">
+            <h2 class="section-title">Кейіпкермен тілдесу</h2>
+            <p class="section-subtitle">Кейіпкерді таңдап, оған өз сұрағыңызды қойыңыз немесе ұсынылған тақырыптарды
+                басыңыз</p>
+
+            <div class="chat-grid glass-card">
+
+                <!-- Сол жақ: Персонаждарды таңдау панелі -->
+                <div class="chat-sidebar">
+                    <h3 class="passport-title" style="margin-bottom: 10px;"><i class="fa-solid fa-users"></i>
+                        Сұхбаттасушыны таңдаңыз</h3>
+                    <div class="chat-char-selector">
+
+                        <!-- Батырма: Сантьяго -->
+                        <button class="char-select-btn active" data-char="santiago" id="selectSantiago">
+                            <div class="select-avatar">
+                                <img src="assets/santiago.png" alt="Сантьяго"
+                                    onerror="this.src='https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=150&q=80'">
+                            </div>
+                            <div class="select-info">
+                                <div class="select-name">Сантьяго ата</div>
+                                <div class="select-status"><span class="status-dot"></span> Қайсар балықшы</div>
+                            </div>
+                        </button>
+
+                        <!-- Батырма: Манолин -->
+                        <button class="char-select-btn" data-char="manolin" id="selectManolin">
+                            <div class="select-avatar">
+                                <img src="assets/manolin.png" alt="Манолин"
+                                    onerror="this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=150&q=80'">
+                            </div>
+                            <div class="select-info">
+                                <div class="select-name">Манолин бала</div>
+                                <div class="select-status"><span class="status-dot"></span> Адал шәкірт</div>
+                            </div>
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- Оң жақ: Чат терезесі -->
+                <div class="chat-window glass-card"
+                    style="padding: 0; overflow: hidden; border-radius: var(--radius-md);">
+
+                    <!-- Чат басы -->
+                    <div class="chat-header">
+                        <div class="chat-active-avatar">
+                            <img src="assets/santiago.png" alt="Белсенді кейіпкер" id="chatActiveAvatar"
+                                onerror="this.src='https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=100&q=80'">
+                        </div>
+                        <div class="chat-active-title">
+                            <div class="chat-active-name" id="chatActiveName">Сантьяго</div>
+                            <div class="chat-header-meta">
+                                <span class="chat-active-status" id="chatActiveStatus"><span class="status-dot"></span>
+                                    🟢 Салқынқанды</span>
+                                <span class="chat-active-desc" id="chatActiveDesc">«Мен теңіз үшін жаралған
+                                    адаммын...»</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Чат хабарламалары -->
+                    <div class="chat-messages" id="chatMessages">
+
+                        <!-- Алғашқы ИИ хабарламасы (Бастапқы сәлемдесу) -->
+                        <div class="message received">
+                            <div class="msg-avatar">
+                                <img src="assets/santiago.png" alt="Сантьяго"
+                                    onerror="this.src='https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=100&q=80'">
+                            </div>
+                            <div class="msg-bubble">
+                                <button class="msg-tts-btn" title="Дауыстап оқу"><i
+                                        class="fa-solid fa-volume-high"></i></button>
+                                <span class="msg-text">Сәлем, балам. Мен Сантьягомын. Теңіз маған көп нәрсені үйретті.
+                                    Егер оның терең сырлары, алып балық немесе жалғыздық туралы білгің келсе, менен
+                                    сұра. Мен саған жауап беруге дайынмын.</span>
+                                <span class="msg-time">Қазір</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Жазу және ұсыныстар панелі -->
+                    <div class="chat-input-panel">
+
+                        <!-- Ұсынылатын сұрақ чиптері -->
+                        <div class="starter-chips" id="starterChips">
+                            <span class="chip" data-question="Неліктен балықшы болуды таңдадыңыз?">Балықшы кәсібі
+                                туралы</span>
+                            <span class="chip" data-question="Қартайған шақта жалғыздық қиын ба?">Жалғыздық
+                                туралы</span>
+                            <span class="chip" data-question="Алып балықпен айқаста не ойладыңыз?">Алып Marlin-мен
+                                шайқас</span>
+                            <span class="chip" data-question="Бақыт дегенді қалай түсінесіз?">Бақыт туралы</span>
+                        </div>
+
+                        <!-- Форма -->
+                        <form class="chat-form" id="chatForm">
+                            <div class="chat-input-container">
+                                <input type="text" class="chat-input" id="chatInput"
+                                    placeholder="Кейіпкерге сұрақ қойыңыз (мысалы: Акулалар шабуылдағанда не істедіңіз?)..."
+                                    autocomplete="off">
+                                <button type="button" class="chat-mic-btn" id="chatMicBtn" title="Дауыспен сұрақ қою"><i
+                                        class="fa-solid fa-microphone"></i></button>
+                            </div>
+                            <button type="submit" class="chat-send-btn" id="chatSendBtn" title="Жіберу">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Менің Оқырмандық Паспортым (Book Passport Builder) -->
+    <section id="builder" class="builder-section">
+        <div class="container">
+            <h2 class="section-title">Менің оқырмандық паспортым</h2>
+            <p class="section-subtitle">Повесті оқып алған әсеріңіз бен бағаңызды жазып, өзіңіздің дербес Оқырман
+                Паспортыңызды жасаңыз</p>
+
+            <div class="builder-grid">
+
+                <!-- Сол жақ: Мәліметтерді енгізу формасы -->
+                <div class="builder-form-box glass-card">
+                    <h3 class="passport-title"
+                        style="border-bottom: 1px solid rgba(83, 92, 145, 0.2); padding-bottom: 10px; margin-bottom: 10px;">
+                        <i class="fa-solid fa-pen-to-square"></i> Паспорт деректері
+                    </h3>
+
+                    <div class="input-group">
+                        <label>Оқырман аватарын немесе суретін таңдаңыз:</label>
+                        <div class="avatar-selector-wrapper">
+                            <div class="avatar-presets" id="avatarPresets">
+                                <button type="button" class="avatar-preset active" data-avatar="⛵">⛵</button>
+                                <button type="button" class="avatar-preset" data-avatar="⚓">⚓</button>
+                                <button type="button" class="avatar-preset" data-avatar="🐟">🐟</button>
+                                <button type="button" class="avatar-preset" data-avatar="🧭">🧭</button>
+                                <button type="button" class="avatar-preset" data-avatar="📖">📖</button>
+                            </div>
+                            <div class="avatar-upload-divider">немесе</div>
+                            <label class="avatar-file-label" for="customAvatarFile">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Сурет жүктеу
+                                <input type="file" id="customAvatarFile" accept="image/*" style="display: none;">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="userName">Оқырманның Аты-жөні:</label>
+                        <input type="text" id="userName" class="form-input"
+                            placeholder="Атыңызды жазыңыз (мысалы: Әлихан)" value="Жас Оқырман">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="userDate">Оқыған күні:</label>
+                        <input type="date" id="userDate" class="form-input">
+                    </div>
+
+                    <div class="input-group">
+                        <label>9. Шығармаға жалпы бағаңыз:</label>
+                        <div class="rating-selector">
+                            <button type="button" class="rating-btn active" data-rate="good" id="rateGood">
+                                <i class="fa-solid fa-thumbs-up"></i> Өте жақсы шығарма
+                            </button>
+                            <button type="button" class="rating-btn" data-rate="bad" id="rateBad">
+                                <i class="fa-solid fa-thumbs-down"></i> Ұнамады / Орташа
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="userImpact">8. Оқырманға әсері (Сізге қалай әсер етті?):</label>
+                        <textarea id="userImpact" class="form-textarea" rows="4"
+                            placeholder="Бұл шығарма маған қалай әсер еткенін сипаттаңыз... Мысалы: Шалдың төзімділігі маған қиындықтарға мойымай, әрқашан алға ұмтылуды үйретті."></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="userReason">9. Неге олай бағаладыңыз? (Себебін негіздеңіз):</label>
+                        <textarea id="userReason" class="form-textarea" rows="4"
+                            placeholder="Неліктен мұндай баға бергеніңізді түсіндіріңіз... Мысалы: Өйткені повесте адам еркі мен теңіз сұрапылы арасындағы күрес өте терең бейнеленген. Шынайы достық (Манолиннің адалдығы) жүректі тебірентеді."></textarea>
+                    </div>
+
+                    <!-- «Теңіз сынағы» интеллектуалды блогы (Literary Quiz) -->
+                    <div class="quiz-wrapper" id="quizWrapper">
+                        <div class="quiz-header">
+                            <h4 class="quiz-title"><i class="fa-solid fa-anchor"></i> Теңіз сынағы (Квиз)</h4>
+                            <span class="quiz-progress" id="quizProgress">1 / 4 сұрақ</span>
+                        </div>
+                        <div id="quizCards">
+                            <!-- Questions will be dynamically loaded via JS -->
+                        </div>
+                        <div class="quiz-results-card" id="quizResultsCard">
+                            <div class="quiz-score-circle" id="quizScoreCircle">0/4</div>
+                            <h5 class="quiz-rank-title" id="quizRankTitle">Атақ анықталуда...</h5>
+                            <p class="quiz-rank-desc" id="quizRankDesc">Квиз қорытындысы паспорт мөріне жазылады.</p>
+                            <button type="button" class="quiz-restart-btn" id="quizRestartBtn"><i
+                                    class="fa-solid fa-rotate-left"></i> Қайта тапсыру</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Оң жақ: Паспорт картасын визуалды көрсету -->
+                <div class="passport-preview-container">
+                    <div class="passport-preview-card" id="passportPrintArea">
+                        <!-- Динамикалық винтаж сиялы мөр -->
+                        <div class="passport-stamp" id="passportStamp">🌊 Теңіз тарланы</div>
+
+                        <div class="preview-header">
+                            <div class="preview-logo-text"><i class="fa-solid fa-bookmark"></i> ОҚЫРМАН ПАСПОРТЫ</div>
+                            <span class="preview-badge" id="previewBadge">Шал мен Теңіз</span>
+                        </div>
+
+                        <div class="preview-main-layout">
+                            <div class="preview-photo-column">
+                                <div class="passport-avatar-frame" id="passportAvatarFrame">
+                                    <div class="avatar-preview-box" id="avatarPreviewBox">⛵</div>
+                                </div>
+                            </div>
+
+                            <div class="preview-body">
+
+                                <div class="preview-row">
+                                    <div class="preview-label">Шығарма:</div>
+                                    <div class="preview-value" style="font-weight: 700; color: var(--accent-cyan);">«Шал
+                                        мен Теңіз» (Э. Хемингуэй)</div>
+                                </div>
+
+                                <div class="preview-row" id="row-userName">
+                                    <div class="preview-label">Оқырман:</div>
+                                    <div class="preview-value preview-signature" id="prevName">Жас Оқырман</div>
+                                </div>
+
+                                <div class="preview-row" id="row-userDate">
+                                    <div class="preview-label">Оқыған уақыты:</div>
+                                    <div class="preview-value" id="prevDate">-</div>
+                                </div>
+
+                                <div class="preview-row" id="row-userRating">
+                                    <div class="preview-label">Менің бағам:</div>
+                                    <div class="preview-value rating-val" id="prevRating" style="color: #2ecc71;">Жақсы
+                                        (Өте жақсы шығарма)</div>
+                                </div>
+
+                                <div class="preview-row" id="row-userImpact" style="flex-direction: column; gap: 5px;">
+                                    <div class="preview-label">8. Әсері:</div>
+                                    <div class="preview-value" id="prevImpact" style="font-style: italic;">
+                                        Толтырылмаған...</div>
+                                </div>
+
+                                <div class="preview-row" id="row-userReason"
+                                    style="flex-direction: column; gap: 5px; border-bottom: none;">
+                                    <div class="preview-label">9. Негіздемесі:</div>
+                                    <div class="preview-value" id="prevReason" style="font-style: italic;">
+                                        Толтырылмаған...</div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="preview-actions">
+                            <button class="btn btn-primary" style="flex: 1;" id="printPassportBtn">
+                                <i class="fa-solid fa-print"></i> Паспортты жүктеу / Басып шығару
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- 7. Футер (Footer) -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-text">
+                    <div class="footer-logo">
+                        <div class="logo-icon-wrapper">
+                            <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="footerSkyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#050e1e" />
+                                        <stop offset="100%" stop-color="#0a192f" />
+                                    </linearGradient>
+                                    <linearGradient id="footerWaveGradBack" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#0072ff" stop-opacity="0.6" />
+                                        <stop offset="100%" stop-color="#00c6ff" stop-opacity="0.6" />
+                                    </linearGradient>
+                                    <linearGradient id="footerWaveGradFront" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.95" />
+                                        <stop offset="100%" stop-color="#4facfe" stop-opacity="0.95" />
+                                    </linearGradient>
+                                    <clipPath id="footerCircleClip">
+                                        <circle cx="50" cy="50" r="46" />
+                                    </clipPath>
+                                </defs>
+
+                                <!-- Circular Background Frame -->
+                                <circle cx="50" cy="50" r="46" fill="url(#footerSkyGrad)" stroke="var(--accent-cyan)"
+                                    stroke-width="1.5" />
+
+                                <!-- Clipped Content for Floating Wave & Boat -->
+                                <g clip-path="url(#footerCircleClip)">
+                                    <!-- Stars/Biolum Glow in Sky -->
+                                    <circle cx="30" cy="25" r="1" fill="#00f2fe" opacity="0.8" />
+                                    <circle cx="70" cy="30" r="1.2" fill="#fff" opacity="0.6" />
+                                    <circle cx="52" cy="18" r="0.8" fill="#fff" opacity="0.9" />
+
+                                    <!-- Rocking Boat Group -->
+                                    <g class="boat-group">
+                                        <!-- Mast -->
+                                        <line x1="50" y1="28" x2="50" y2="62" stroke="#d4af37" stroke-width="2"
+                                            stroke-linecap="round" />
+                                        <!-- Main Sail -->
+                                        <path d="M50,30 L70,54 L52,54 Z" fill="#ffffff" />
+                                        <path d="M48,32 L32,54 L46,54 Z" fill="rgba(56, 189, 248, 0.2)"
+                                            stroke="rgba(56, 189, 248, 0.5)" stroke-width="1" />
+                                        <!-- Hull -->
+                                        <path d="M26,56 L74,56 L67,64 L33,64 Z" fill="#e63946" />
+                                        <!-- Little Flag -->
+                                        <polygon points="50,28 50,23 56,25.5" fill="#e63946" />
+                                    </g>
+
+                                    <!-- Wave Layer 2 (Back Wave - moves right to left) -->
+                                    <path class="wave-back"
+                                        d="M -100,58 C -50,53 0,63 50,58 C 100,53 150,63 200,58 C 250,53 300,63 350,58 L 350,100 L -100,100 Z"
+                                        fill="url(#footerWaveGradBack)" />
+
+                                    <!-- Wave Layer 1 (Front Wave - moves left to right) -->
+                                    <path class="wave-front"
+                                        d="M -100,62 C -50,67 0,57 50,62 C 100,67 150,57 200,62 C 250,67 300,57 350,62 L 350,100 L -100,100 Z"
+                                        fill="url(#footerWaveGradFront)" />
+                                </g>
+                            </svg>
+                        </div>
+                        <span>Шал мен Теңіз</span>
+                    </div>
+                    <p>«Адамды құртуға болады, бірақ оны жеңу мүмкін емес». Эрнест Хемингуэйдің осы бір дана сөзі мәңгі
+                        жасайды. </p>
+                </div>
+                <div class="footer-bottom">
+                    <div class="footer-authors-block">
+                        <div class="authors-title">
+                            <i class="fa-solid fa-graduation-cap"
+                                style="color: var(--accent-gold); margin-right: 8px;"></i>
+                            <b>Жоба орындаушылары:</b>
+                        </div>
+                        <div class="authors-names">
+                            <span>Орымбекова Жұлдыз</span>
+                            <span class="bullet">•</span>
+                            <span>Сағымбек Айдана</span>
+                            <span class="bullet">•</span>
+                            <span>Серік Аяжан</span>
+                        </div>
+                    </div>
+                    <div class="footer-copyright">
+                    </div>
+                </div>
+            </div>
+    </footer>
+
+    <!-- Скрипттер -->
+    <script src="app.js"></script>
+</body>
+
+</html>

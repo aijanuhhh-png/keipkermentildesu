@@ -1,0 +1,140 @@
+1081:     const quizQuestions = [
+1082:         {
+1083:             question: "Сантьягоның түсіне қай жануар жиі кіреді?",
+1084:             options: [
+1085:                 { text: "Теңіз тасбақасы", isCorrect: false },
+1086:                 { text: "Африка арыстандары", isCorrect: true },
+1087:                 { text: "Алып акулалар", isCorrect: false },
+1088:                 { text: "Ұшқыш балықтар", isCorrect: false }
+1089:             ]
+1090:         },
+1091:         {
+1092:             question: "Сантьяго алып балықпен шайқас кезінде кімді еске алып, өзіне күш-жігер береді?",
+1093:             options: [
+1094:                 { text: "Ұлы Ди Маджоны", isCorrect: true },
+1095:                 { text: "Өзінің марқұм әйелін", isCorrect: false },
+1096:                 { text: "Балықшы ауылының басшысын", isCorrect: false },
+1097:                 { text: "Ескі досы Мартинді", isCorrect: false }
+1098:             ]
+1099:         },
+1100:         {
+1101:             question: "Ауыл балықшылары Сантьягоны 84 күн балық ұстай алмағаны үшін қалай атайды?",
+1102:             options: [
+1103:                 { text: "Эль мар", isCorrect: false },
+1104:                 { text: "Салао (Сәтсіз)", isCorrect: true },
+1105:                 { text: "Маэстро", isCorrect: false },
+1106:                 { text: "Галант", isCorrect: false }
+1107:             ]
+1108:         },
+1109:         {
+1110:             question: "Повестің соңындағы басты философиялық түйін қандай?",
+1111:             options: [
+1112:                 { text: "Теңізді тек байлар ғана бағындырады", isCorrect: false },
+1113:                 { text: "Адам ешқашан балық ауламауы керек", isCorrect: false },
+1114:                 { text: "Адамды құртуға болады, бірақ оны жеңу мүмкін емес", isCorrect: true },
+1115:                 { text: "Жалғыздық — кәріліктің басты жеңілісі", isCorrect: false }
+1116:             ]
+1117:         }
+1118:     ];
+1119: 
+1120:     let currentQuestionIdx = 0;
+1121:     let quizScore = 0;
+1122: 
+1123:     const quizCardsContainer = document.getElementById('quizCards');
+1124:     const quizProgressEl = document.getElementById('quizProgress');
+1125:     const quizResultsCard = document.getElementById('quizResultsCard');
+1126:     const quizScoreCircle = document.getElementById('quizScoreCircle');
+1127:     const quizRankTitle = document.getElementById('quizRankTitle');
+1128:     const quizRestartBtn = document.getElementById('quizRestartBtn');
+1129:     const passportStamp = document.getElementById('passportStamp');
+1130: 
+1131:     function initQuiz() {
+1132:         currentQuestionIdx = 0;
+1133:         quizScore = 0;
+1134:         if (quizResultsCard) quizResultsCard.classList.remove('active');
+1135:         if (passportStamp) {
+1136:             passportStamp.classList.remove('stamped');
+1137:             passportStamp.textContent = "🌊 Оқырман";
+1138:         }
+1139:         renderQuizQuestion();
+1140:     }
+1141: 
+1142:     function renderQuizQuestion() {
+1143:         if (!quizCardsContainer) return;
+1144:         quizCardsContainer.innerHTML = '';
+1145: 
+1146:         if (currentQuestionIdx >= quizQuestions.length) {
+1147:             finishQuiz();
+1148:             return;
+1149:         }
+1150: 
+1151:         if (quizProgressEl) quizProgressEl.textContent = `${currentQuestionIdx + 1} / ${quizQuestions.length} сұрақ`;
+1152: 
+1153:         const currentQ = quizQuestions[currentQuestionIdx];
+1154:         const qCard = document.createElement('div');
+1155:         qCard.className = 'quiz-quest-card active';
+1156: 
+1157:         const qTitle = document.createElement('h5');
+1158:         qTitle.className = 'quiz-question';
+1159:         qTitle.textContent = currentQ.question;
+1160:         qCard.appendChild(qTitle);
+1161: 
+1162:         const optionsDiv = document.createElement('div');
+1163:         optionsDiv.className = 'quiz-options';
+1164: 
+1165:         currentQ.options.forEach(opt => {
+1166:             const optBtn = document.createElement('button');
+1167:             optBtn.className = 'quiz-option-btn';
+1168:             optBtn.type = 'button';
+1169:             optBtn.textContent = opt.text;
+1170: 
+1171:             optBtn.addEventListener('click', () => {
+1172:                 const allButtons = optionsDiv.querySelectorAll('.quiz-option-btn');
+1173:                 allButtons.forEach(b => b.disabled = true);
+1174: 
+1175:                 if (opt.isCorrect) {
+1176:                     optBtn.classList.add('correct');
+1177:                     quizScore++;
+1178:                 } else {
+1179:                     optBtn.classList.add('wrong');
+1180:                     allButtons.forEach((b, idx) => {
+1181:                         if (currentQ.options[idx].isCorrect) b.classList.add('correct');
+1182:                     });
+1183:                 }
+1184: 
+1185:                 setTimeout(() => {
+1186:                     currentQuestionIdx++;
+1187:                     renderQuizQuestion();
+1188:                 }, 1200);
+1189:             });
+1190: 
+1191:             optionsDiv.appendChild(optBtn);
+1192:         });
+1193: 
+1194:         qCard.appendChild(optionsDiv);
+1195:         quizCardsContainer.appendChild(qCard);
+1196:     }
+1197: 
+1198:     function finishQuiz() {
+1199:         if (quizCardsContainer) quizCardsContainer.innerHTML = '';
+1200:         if (quizProgressEl) quizProgressEl.textContent = "Аяқталды";
+1201:         if (quizResultsCard) quizResultsCard.classList.add('active');
+1202:         if (quizScoreCircle) quizScoreCircle.textContent = `${quizScore}/${quizQuestions.length}`;
+1203: 
+1204:         let rank = "";
+1205:         if (quizScore === quizQuestions.length) rank = "🌊 Теңіз тарланы";
+1206:         else if (quizScore >= 2) rank = "⚓ Капитан серігі";
+1207:         else rank = "⛵ Жас балықшы";
+1208: 
+1209:         if (quizRankTitle) quizRankTitle.textContent = rank;
+1210:         if (passportStamp) {
+1211:             passportStamp.textContent = rank;
+1212:             passportStamp.classList.add('stamped');
+1213:         }
+1214:     }
+1215: 
+1216:     if (quizRestartBtn) quizRestartBtn.addEventListener('click', initQuiz);
+1217: 
+1218:     // Квизді бастау
+1219:     initQuiz();
+1220: });
